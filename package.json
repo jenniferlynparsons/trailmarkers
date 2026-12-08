@@ -36,6 +36,41 @@
         "title": "Clear Checklist Ticks",
         "category": "Trailmarkers",
         "icon": "$(clear-all)"
+      },
+      {
+        "command": "trailmarkers.startReview",
+        "title": "Start Review",
+        "category": "Trailmarkers",
+        "icon": "$(play)"
+      },
+      {
+        "command": "trailmarkers.refreshReview",
+        "title": "Refresh Changed Files",
+        "category": "Trailmarkers",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "trailmarkers.orderFiles",
+        "title": "Order Changed Files",
+        "category": "Trailmarkers",
+        "icon": "$(list-ordered)"
+      },
+      {
+        "command": "trailmarkers.changeBase",
+        "title": "Change Base Branch",
+        "category": "Trailmarkers",
+        "icon": "$(git-compare)"
+      },
+      {
+        "command": "trailmarkers.discardReview",
+        "title": "Discard Review",
+        "category": "Trailmarkers",
+        "icon": "$(close)"
+      },
+      {
+        "command": "trailmarkers.openChangedFile",
+        "title": "Open Diff",
+        "category": "Trailmarkers"
       }
     ],
     "viewsContainers": {
@@ -52,6 +87,10 @@
         {
           "id": "trailmarkers.checklist",
           "name": "Checklist"
+        },
+        {
+          "id": "trailmarkers.files",
+          "name": "Changed Files"
         }
       ]
     },
@@ -71,6 +110,42 @@
           "command": "trailmarkers.reloadChecklist",
           "when": "view == trailmarkers.checklist",
           "group": "navigation@3"
+        },
+        {
+          "command": "trailmarkers.startReview",
+          "when": "view == trailmarkers.files && !trailmarkers.reviewActive",
+          "group": "navigation@1"
+        },
+        {
+          "command": "trailmarkers.orderFiles",
+          "when": "view == trailmarkers.files && trailmarkers.reviewActive",
+          "group": "navigation@1"
+        },
+        {
+          "command": "trailmarkers.refreshReview",
+          "when": "view == trailmarkers.files && trailmarkers.reviewActive",
+          "group": "navigation@2"
+        },
+        {
+          "command": "trailmarkers.changeBase",
+          "when": "view == trailmarkers.files",
+          "group": "navigation@3"
+        },
+        {
+          "command": "trailmarkers.startReview",
+          "when": "view == trailmarkers.files && trailmarkers.reviewActive",
+          "group": "review@1"
+        },
+        {
+          "command": "trailmarkers.discardReview",
+          "when": "view == trailmarkers.files && trailmarkers.reviewActive",
+          "group": "review@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "trailmarkers.openChangedFile",
+          "when": "false"
         }
       ]
     },
@@ -82,9 +157,43 @@
           "default": "",
           "scope": "machine",
           "markdownDescription": "Path to your checklist markdown file. Leave empty to use the built-in checklist, which Trailmarkers copies to its own storage the first time so you can edit it with **Trailmarkers: Edit Checklist**. `~` means your home folder."
+        },
+        "trailmarkers.baseBranch": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Branch to compare reviews against, such as `origin/develop`. Leave empty to try `origin/main`, `origin/master`, `main` and `master` in that order."
+        },
+        "trailmarkers.fetchBaseOnStart": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Fetch a remote base branch (such as `origin/main`) when a review starts or refreshes, so the file list is measured from current history."
+        },
+        "trailmarkers.defaultFileOrder": {
+          "type": "string",
+          "default": "size",
+          "enum": [
+            "size",
+            "risk",
+            "shuffle",
+            "path"
+          ],
+          "enumDescriptions": [
+            "Most changed first",
+            "Riskiest first (config, auth, secrets, data, concurrency)",
+            "Shuffled",
+            "By path"
+          ],
+          "markdownDescription": "How changed files are ordered when a review starts. You can change it during a review."
         }
       }
-    }
+    },
+    "viewsWelcome": [
+      {
+        "view": "trailmarkers.files",
+        "when": "!trailmarkers.reviewActive",
+        "contents": "No review in progress.\nCheck out the PR branch first, for example with `gh pr checkout 123`.\n[Start Review](command:trailmarkers.startReview)"
+      }
+    ]
   },
   "scripts": {
     "vscode:prepublish": "npm run compile",
@@ -98,5 +207,8 @@
     "@types/vscode": "^1.90.0",
     "@vscode/vsce": "^3.0.0",
     "typescript": "^5.4.0"
-  }
+  },
+  "extensionDependencies": [
+    "vscode.git"
+  ]
 }

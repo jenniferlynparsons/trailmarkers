@@ -6,7 +6,7 @@ You check out the PR branch locally, so you have the whole codebase around the c
 
 ## Status
 
-Milestone 1 is in place: a checklist sidebar loaded from a markdown file. The next milestones add the changed-files tree, notes and familiarity.
+Milestones 1 and 2 are in place: a checklist sidebar loaded from markdown, and a changed-files tree with viewed marks and ordering. The next milestones add labeled notes and familiarity.
 
 ## Run it locally
 
@@ -25,6 +25,29 @@ To run the tests:
 ```sh
 npm test
 ```
+
+## Reviewing a branch
+
+1. Check out the PR branch, for example with `gh pr checkout 123`.
+2. In the **Changed Files** view, select **Start Review**.
+3. Trailmarkers finds the base branch, fetches it so it's current, and lists every file the branch changed since it left the base.
+4. Select a file to open its diff. The right side is the real file, so go-to-definition and search work while you read.
+5. Tick a file's checkbox when you've reviewed it. The view title shows how many you've viewed.
+
+Choose an order with the list icon:
+
+- **Most changed first** (the default): start with the main piece.
+- **Riskiest first**: files whose paths suggest config, auth, secrets, data or concurrency come first. Hover over a file to see why.
+- **Shuffled**: a new random order each time you pick it, so your attention runs out in a different place.
+- **By path**: alphabetical, the way GitHub lists files.
+
+Lock files, minified files, snapshots and build output are marked "generated" and sink to the bottom.
+
+### Base branch
+
+Trailmarkers tries `origin/main`, `origin/master`, `main` and `master`, in that order. Use **Change Base Branch** (the compare icon) to pick another one for this review, or set `trailmarkers.baseBranch` to always use one. Turn off `trailmarkers.fetchBaseOnStart` to skip the fetch.
+
+If you switch branches during a review, the view warns you. Refresh the review after new commits land on the branch; your viewed marks carry over for files that are still in the list.
 
 ## Your checklist
 
@@ -49,7 +72,7 @@ Each section shows how many items you've ticked. Ticks are saved for each repo. 
 
 - [x] **0. Scaffold** with a hello-world sidebar
 - [x] **1. Checklist sidebar** loaded from a markdown file
-- [ ] **2. Changed-files tree** with viewed marks and ordering options
+- [x] **2. Changed-files tree** with viewed marks and ordering options
 - [ ] **3. Labeled notes** (issue, suggestion, question, nit, praise) written to a review markdown file
 - [ ] **4. Familiarity counts and summary draft**
 

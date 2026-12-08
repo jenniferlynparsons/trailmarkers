@@ -2,6 +2,7 @@ import * as vscode from 'vscode';
 import { isChecklistSetting, readText, resolveChecklistUri } from './checklist/checklistFile';
 import { ChecklistNode, ChecklistTreeProvider } from './checklist/checklistTree';
 import { parseChecklist } from './checklist/parse';
+import { ReviewController } from './review/reviewController';
 
 export function activate(context: vscode.ExtensionContext): void {
   const checklist = new ChecklistTreeProvider(context.workspaceState);
@@ -72,6 +73,8 @@ export function activate(context: vscode.ExtensionContext): void {
       }
     })
   );
+
+  context.subscriptions.push(new ReviewController(context.workspaceState));
 
   void loadChecklist();
 }

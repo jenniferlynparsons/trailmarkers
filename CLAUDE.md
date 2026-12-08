@@ -13,7 +13,7 @@ A private VS Code extension (TypeScript) that JP uses as a companion while she r
 
 ## Architecture rules
 
-- Git access goes through VS Code's built-in Git extension API (`vscode.git`). No GitHub token.
+- Git access goes through VS Code's built-in Git extension API (`vscode.git`). No GitHub token. `src/git/gitTypes.ts` declares only the API members we use; add members there as needed, copied from `extensions/git/src/api/git.d.ts` in microsoft/vscode, and treat newer members as optional.
 - UI uses native tree views. No custom webviews in v1.
 - Storage is plain files: the checklist is markdown, review notes are markdown, and the review log is append-only JSON lines.
 - Store events, never totals. Familiarity counts, the v2 map and stickers are computed from the review log.
