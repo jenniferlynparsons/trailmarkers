@@ -24,6 +24,9 @@ A private VS Code extension (TypeScript) that JP uses as a companion while she r
 ```sh
 npm install
 npm run compile
+npm test
 ```
+
+Tests use Node's built-in test runner against the compiled output in `out/`. Keep logic that doesn't need VS Code (parsing, log math) in modules without a `vscode` import so it stays testable.
 
 Press F5 in VS Code to run the Extension Development Host.

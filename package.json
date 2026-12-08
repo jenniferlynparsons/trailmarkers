@@ -20,9 +20,22 @@
   "contributes": {
     "commands": [
       {
-        "command": "trailmarkers.hello",
-        "title": "Say Hello",
-        "category": "Trailmarkers"
+        "command": "trailmarkers.editChecklist",
+        "title": "Edit Checklist",
+        "category": "Trailmarkers",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "trailmarkers.reloadChecklist",
+        "title": "Reload Checklist",
+        "category": "Trailmarkers",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "trailmarkers.clearChecklist",
+        "title": "Clear Checklist Ticks",
+        "category": "Trailmarkers",
+        "icon": "$(clear-all)"
       }
     ],
     "viewsContainers": {
@@ -37,17 +50,48 @@
     "views": {
       "trailmarkers": [
         {
-          "id": "trailmarkers.review",
-          "name": "Review"
+          "id": "trailmarkers.checklist",
+          "name": "Checklist"
         }
       ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "trailmarkers.editChecklist",
+          "when": "view == trailmarkers.checklist",
+          "group": "navigation@1"
+        },
+        {
+          "command": "trailmarkers.clearChecklist",
+          "when": "view == trailmarkers.checklist",
+          "group": "navigation@2"
+        },
+        {
+          "command": "trailmarkers.reloadChecklist",
+          "when": "view == trailmarkers.checklist",
+          "group": "navigation@3"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Trailmarkers",
+      "properties": {
+        "trailmarkers.checklistPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "markdownDescription": "Path to your checklist markdown file. Leave empty to use the built-in checklist, which Trailmarkers copies to its own storage the first time so you can edit it with **Trailmarkers: Edit Checklist**. `~` means your home folder."
+        }
+      }
     }
   },
   "scripts": {
     "vscode:prepublish": "npm run compile",
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
-    "package": "vsce package"
+    "package": "vsce package",
+    "test": "npm run compile && node --test test/*.test.js"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
