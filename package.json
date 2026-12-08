@@ -1,0 +1,58 @@
+{
+  "name": "trailmarkers",
+  "displayName": "Trailmarkers",
+  "description": "A code review companion for learning a new codebase, one review at a time.",
+  "version": "0.0.1",
+  "publisher": "jenniferlynparsons",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jenniferlynparsons/trailmarkers"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "trailmarkers.hello",
+        "title": "Say Hello",
+        "category": "Trailmarkers"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "trailmarkers",
+          "title": "Trailmarkers",
+          "icon": "media/trailmarkers.svg"
+        }
+      ]
+    },
+    "views": {
+      "trailmarkers": [
+        {
+          "id": "trailmarkers.review",
+          "name": "Review"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.4.0"
+  }
+}
